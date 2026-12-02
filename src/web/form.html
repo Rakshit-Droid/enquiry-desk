@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send an enquiry</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="narrow">
+  <h1>Send an enquiry</h1>
+  <p class="note">This is a demo for a coaching centre that doesn't exist. Please use made-up details.</p>
+  <form id="form">
+    <label>Name <input name="name" required maxlength="100" autocomplete="off"></label>
+    <label>Email <input name="email" type="email" required maxlength="200" autocomplete="off"></label>
+    <label>Message <textarea name="message" required minlength="5" maxlength="4000" rows="7"></textarea></label>
+    <button>Send enquiry</button>
+    <p id="status" role="status"></p>
+  </form>
+</main>
+<script src="/form.js" type="module"></script>
+</body>
+</html>

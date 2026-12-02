@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiry Desk</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="login" class="narrow" hidden>
+  <h1>Enquiry Desk</h1>
+  <form id="login-form">
+    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+    <button>Sign in</button>
+    <p id="login-status" role="status"></p>
+  </form>
+</main>
+<div id="desk" hidden>
+  <header><h1>Enquiry Desk</h1><span id="modes" class="note"></span><button id="logout" class="quiet">Sign out</button></header>
+  <div class="columns">
+    <nav id="list" aria-label="Enquiries"></nav>
+    <main id="detail" tabindex="-1"><p class="note">Choose an enquiry.</p></main>
+  </div>
+</div>
+<script src="/desk.js" type="module"></script>
+</body>
+</html>
