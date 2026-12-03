@@ -61,3 +61,7 @@ Evaluation uses 20 made-up, labelled enquiries. On its own, the keyword safety n
 - Plain HTTP on this computer by default. Put it behind HTTPS before putting it online.
 - Saved enquiries are not encrypted and are not deleted automatically.
 - 20 samples is too few to claim real-world accuracy.
+
+## Browser demo
+
+`npm run demo` starts a version that runs in one tab: the real rules, checks and queue, with in-memory storage, saved answers and pretend alerts and email. Failures can be switched on for each enquiry.

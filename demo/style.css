@@ -1,0 +1,38 @@
+:root { --sky: #cfdde6; --navy: #16325c; --red: #b92f26; --blue: #2459a8; --paper: #fff; --soft: #48566a; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 84rem; padding: 0 clamp(1rem, 4vw, 3rem) 4rem; background: var(--sky); color: var(--navy); font: 400 1.1rem/1.5 'Newsreader Variable', Georgia, serif; }
+html { background: var(--sky); }
+/* The edge of an airmail envelope, across the top of the page. */
+body::before { content: ''; position: fixed; inset: 0 0 auto; height: 10px; z-index: 2; background: repeating-linear-gradient(115deg, var(--red) 0 26px, #fff 26px 46px, var(--blue) 46px 72px, #fff 72px 92px); }
+h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; padding: 3.2rem 0 1.2rem; }
+h1 { font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 500; line-height: .95; letter-spacing: -.035em; }
+header p { margin-top: .7rem; max-width: 46ch; font-size: 1.25rem; }
+h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -.01em; } h3 { margin-top: 1.8rem; font-size: 1.2rem; font-weight: 600; }
+.truth { max-width: 78ch; } #say { min-height: 1.6em; margin: .4rem 0 1rem; font-weight: 600; color: var(--red); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { min-height: 2.75rem; padding: .35rem 1.2rem; border: 1.5px solid var(--navy); border-radius: 2px; background: var(--navy); color: #fff; cursor: pointer; }
+button:hover { background: var(--blue); } button.line { background: none; color: var(--navy); } button.line:hover { background: #fff; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+label { display: block; margin-top: .9rem; font-weight: 600; }
+input, select, textarea { display: block; width: 100%; min-height: 2.75rem; margin-top: .25rem; padding: .45rem .7rem; border: 1.5px solid #6d7f98; border-radius: 2px; background: #fff; font-weight: 400; }
+textarea { resize: vertical; } .room { display: grid; grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+form button { margin-top: 1.1rem; width: 100%; } .tray { margin: 2.4rem 0 .8rem; }
+.envelope { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .1rem .8rem; width: 100%; margin-bottom: .9rem; padding: 1rem 1.1rem 1.2rem; text-align: left; background: #fff; color: var(--navy); border: 0; box-shadow: 0 2px 8px rgb(22 50 92 / .18); }
+.envelope::after { content: ''; position: absolute; inset: auto 0 0; height: 5px; background: repeating-linear-gradient(115deg, var(--red) 0 14px, #fff 14px 24px, var(--blue) 24px 38px, #fff 38px 48px); }
+.envelope:hover { background: #f6f9fb; } .envelope[aria-pressed=true] { box-shadow: 0 0 0 3px var(--navy); }
+.about { grid-column: 1 / -1; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.stamp { font: 400 .95rem/1.3 'Courier Prime', monospace; color: var(--blue); white-space: nowrap; }
+.awaiting_review .stamp, .send_unknown .stamp, .stamp.awaiting_review, .stamp.send_unknown { color: var(--red); }
+.stamp.big { padding: .35rem .8rem; border: 2px solid currentColor; border-radius: 4px; font-size: 1.1rem; rotate: -3deg; }
+.flags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem; } .flags span { padding: 0 .5rem; background: #f8dfdc; color: #8a1f18; font-size: .98rem; }
+.flags.big { margin-top: 1rem; }
+main { min-height: 34rem; padding: clamp(1.4rem, 4vw, 3.2rem); background: var(--paper); box-shadow: 0 12px 40px rgb(22 50 92 / .2); outline-offset: -4px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; } .head h2 { font-size: 2.2rem; font-weight: 500; }
+.message { margin-top: 1rem; font-size: 1.35rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 60ch; } .message.reply { font-size: 1.1rem; }
+.fine { margin-top: .9rem; color: var(--soft); max-width: 65ch; } .wait { margin-top: 1rem; font-weight: 600; }
+.acts { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+ol { list-style: none; margin: .6rem 0 0; padding: 0; } li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .4rem 0; border-top: 1px solid #d9e2ea; }
+time { font: 400 .95rem/1.7 'Courier Prime', monospace; color: var(--soft); }
+.empty { font-size: 1.4rem; }
+@media (max-width: 900px) { .room { grid-template-columns: minmax(0, 1fr); } li { grid-template-columns: 1fr; gap: 0; } }
